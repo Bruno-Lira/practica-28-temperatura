@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Temperatura</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; padding-top: 50px; }
+        .card { border: 1px solid #ccc; padding: 20px; border-radius: 8px; box-shadow: 2px 2px 10px rgba(0,0,0,0.1); }
+        input { padding: 8px; margin-right: 5px; }
+        button { padding: 8px 15px; cursor: pointer; background-color: #007bff; color: white; border: none; border-radius: 4px; }
+        #resultado { margin-top: 15px; font-weight: bold; color: #333; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Conversor Celsius a Fahrenheit</h2>
+    <input type="number" id="celsiusInput" placeholder="Ej: 25">
+    <button onclick="convertir()">Convertir</button>
+    
+    <div id="resultado"></div>
+</div>
+
+<script>
+    function convertir() {
+        // 1. Leer el valor del formulario
+        const celsius = parseFloat(document.getElementById('celsiusInput').value);
+        const display = document.getElementById('resultado');
+
+        // Validar que el usuario haya ingresado un número
+        if (isNaN(celsius)) {
+            display.innerText = "Por favor, ingresa un número válido.";
+            return;
+        }
+
+        // 2. Aplicar la fórmula matemática
+        // Fahrenheit = Celsius * 9/5 + 32
+        const fahrenheit = (celsius * 9 / 5) + 32;
+
+        // 3. Imprimir el resultado con el formato solicitado
+        // Se usa .toFixed(1) para asegurar que muestre el decimal (ej: 77.0)
+        display.innerText = `${celsius} Celsius = ${fahrenheit.toFixed(1)} Fahrenheit`;
+    }
+</script>
+
+</body>
+</html>
